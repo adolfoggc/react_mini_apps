@@ -14,7 +14,11 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
       <input className='bg-gray-700 m-1 text-sky-100' 
         value={input} 
         onChange={
-          (event) => setInput(event.target.value)
+          (event) => {
+           if(input.length < 5){
+             setInput(event.target.value.toUpperCase())
+           }
+          }
       }/>
       <button onClick={updateGuess} className="m-1">Guess!</button>
     </div>
