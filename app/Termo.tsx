@@ -21,12 +21,6 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
   )
 }
 
-function UserAttempt({letter, status}: any ) {
-  return (
-    <div className={`${status} text-sky-100 p-2 m-1`}>{letter}</div>
-  )
-}
-
 function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserAttemptContainerProps) {
   let myWord = ""
   const rightPosition = 'bg-green-500'
@@ -72,7 +66,6 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
 export default function Termo() {
   const [currentWord, setCurrentWord] = useState('XXXXX')
   const words = ['CASAS', 'CASCO', 'PENTE', 'GENTE', 'MENTE', 'SENTE', 'BASCO', 'GASTO']
-  //const [guess, setGuess] = useState()
   const [attempt, setAttempt] = useState(0)
   const [userGuesses, setUserGuesses] = useState<string[]>([])
 
