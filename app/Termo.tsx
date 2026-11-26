@@ -65,8 +65,10 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
 
 export default function Termo() {
   const [currentWord, setCurrentWord] = useState('XXXXX')
-  const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'GRIM', 'SWAMP', 'FOXES', 'VOICE']
-  const [attempt, setAttempt] = useState(0)
+  const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'SWAMP', 'FOXES', 'VOICE',
+    'QUEST', 'CHESS', 'FLASK', 'REACT', 'TAXES', 'VALID', 'JUICE'
+  ]
+  const [numberOfAttempts, setNumberOfAttempts] = useState(0)
   const [userGuesses, setUserGuesses] = useState<string[]>([])
 
   //just in first rendering
@@ -77,11 +79,10 @@ export default function Termo() {
   
   return (
     <>
-      <h1>Palavra Secreta</h1>
-      <h2>{currentWord}</h2>
-      <h2>Tentativa {attempt + 1}</h2>
+      <h1>Secret Word</h1>
+      <h2>Chances left: {6 - numberOfAttempts}</h2>
       <div className="grid grid-flow-col grid-rows-3 gap-4">
-        <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={attempt} setAttempt={setAttempt}  />
+        <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={numberOfAttempts} setAttempt={setNumberOfAttempts}  />
       </div>
       <div>
         {
