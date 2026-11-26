@@ -71,7 +71,7 @@ export default function Termo() {
 
   //just in first rendering
   useEffect(() => {
-    let index = Math.floor(Math.random() * words.length)
+    const index = Math.floor(Math.random() * words.length)
     setCurrentWord(words[index])
   }, [])
   
@@ -83,12 +83,12 @@ export default function Termo() {
       <div className="grid grid-flow-col grid-rows-3 gap-4">
         <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={attempt} setAttempt={setAttempt}  />
       </div>
-      <div className="">
-        <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={0}/>
-        <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={1}/>
-        <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={2}/>
-        <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={3}/>
-        <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={4}/>
+      <div>
+        {
+          Array(6).keys().map((i) => (
+            <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={i} key={i}/>
+          ))
+        }
       </div>
     </>
   )
