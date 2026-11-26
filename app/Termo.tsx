@@ -65,7 +65,7 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
 
 export default function Termo() {
   const [currentWord, setCurrentWord] = useState('XXXXX')
-  const words = ['CASAS', 'CASCO', 'PENTE', 'GENTE', 'MENTE', 'SENTE', 'BASCO', 'GASTO']
+  const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'GRIM', 'SWAMP', 'FOXES', 'VOICE']
   const [attempt, setAttempt] = useState(0)
   const [userGuesses, setUserGuesses] = useState<string[]>([])
 
