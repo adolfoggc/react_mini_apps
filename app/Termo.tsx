@@ -11,8 +11,8 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
   }
 
   return (
-    <div className="flex flex-row">
-      <input className='bg-gray-700 m-1 text-sky-100' 
+    <div className="w-full flex flex-row justify-center text-xl">
+      <input className='bg-gray-700 m-1 text-sky-100 rounded-md' 
         value={input} 
         onChange={
           (event) => {
@@ -21,7 +21,7 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
            }
           }
       }/>
-      <button onClick={updateGuess} className="m-1">Guess!</button>
+      <button onClick={updateGuess} className="m-1 rounded-md bg-green-500 p-2">Guess!</button>
     </div>
   )
 }
@@ -30,7 +30,7 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
   let myWord = ""
   const rightPosition = 'bg-green-500'
   const wrongPosition = 'bg-amber-500'
-  const wrongChar = 'bg-gray-500'
+  const wrongChar = 'bg-gray-700'
   let attemptStatus = []
   let index = 0
 
@@ -58,10 +58,10 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
   }
 
   return (
-    <div className="flex flex-row">
+    <div className="flex flex-row justify-center text-3xl font-bold ">
       {
         attemptStatus.map((status, i) => (
-          <div className={`${status} text-sky-100 h-10 w-10 text-center p-2 m-1 ${i}`} key={i}>{myWord[i]}</div>
+          <div className={`${status} text-sky-100 h-13 w-13 text-center p-2 m-2`} key={i}>{myWord[i]}</div>
         ))
       }
     </div>
@@ -84,12 +84,12 @@ export default function Termo() {
   
   return (
     <>
-      <h1>Secret Word</h1>
-      <h2>Chances left: {6 - numberOfAttempts}</h2>
-      <div className="grid grid-flow-col grid-rows-3 gap-4">
+      <h1 className="text-center text-4xl w-full">Guess The Secret Word</h1>
+      <h2 className="text-center w-full text-xl">{`Chances left: ${6 - numberOfAttempts}`}</h2>
+      <div className="w-full ">
+        <br></br>
         <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={numberOfAttempts} setAttempt={setNumberOfAttempts}  />
-      </div>
-      <div>
+        <br></br>
         {
           Array.from({length: 6}, (_, i) => (
             <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={i} key={i}/>
