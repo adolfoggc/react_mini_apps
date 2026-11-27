@@ -16,8 +16,8 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
         value={input} 
         onChange={
           (event) => {
-           if(input.length < 5){
-             setInput(event.target.value.toUpperCase())
+           if(event.target.value.length <= 5){
+              setInput(event.target.value.toUpperCase())
            }
           }
       }/>
