@@ -90,7 +90,7 @@ export default function Termo() {
       </div>
       <div>
         {
-          Array(6).keys().map((i) => (
+          Array.from({length: 6}, (_, i) => (
             <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={i} key={i}/>
           ))
         }
