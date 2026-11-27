@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react'
 function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inputProps) {
   const[input, setInput] = useState('')
   function updateGuess() {
-    setAttempt(attempt + 1)
-    setUserGuesses([...userGuesses, input])
-    setInput('')
+    if(userGuesses[5] == undefined) {
+      setAttempt(attempt + 1)
+      setUserGuesses([...userGuesses, input])
+      setInput('')
+    }
   }
 
   return (
