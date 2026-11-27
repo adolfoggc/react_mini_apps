@@ -7,6 +7,7 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
   function updateGuess() {
     setAttempt(attempt + 1)
     setUserGuesses([...userGuesses, input])
+    setInput('')
   }
 
   return (
