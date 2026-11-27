@@ -10,6 +10,7 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
       setUserGuesses([...userGuesses, input])
       setInput('')
     }
+    if(input == )
   }
 
   return (
@@ -28,7 +29,7 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
   )
 }
 
-function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserAttemptContainerProps) {
+function UserAttemptContainer({userGuesses, secretWord, containerNumber}: UserAttemptContainerProps) {
   let myWord = ""
   const rightPosition = 'bg-green-500'
   const wrongPosition = 'bg-amber-500'
@@ -49,9 +50,9 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
     myWord = userGuesses[containerNumber]
 
     for(;index<5; index++) {
-      if(myWord[index] == currentWord[index]){
+      if(myWord[index] == secretWord[index]){
         attemptStatus.push(rightPosition)
-      } else if(currentWord.includes(myWord[index])){
+      } else if(secretWord.includes(myWord[index])){
         attemptStatus.push(wrongPosition)
       } else {
         attemptStatus.push(wrongChar)
@@ -71,7 +72,7 @@ function UserAttemptContainer({userGuesses, currentWord, containerNumber}: UserA
 }
 
 export default function Termo() {
-  const [currentWord, setCurrentWord] = useState('XXXXX')
+  const [secretWord, setSecretWord] = useState('XXXXX')
   const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'SWAMP', 'FOXES', 'VOICE',
     'QUEST', 'CHESS', 'FLASK', 'REACT', 'TAXES', 'VALID', 'JUICE'
   ]
@@ -81,7 +82,7 @@ export default function Termo() {
   //just in first rendering
   useEffect(() => {
     const index = Math.floor(Math.random() * words.length)
-    setCurrentWord(words[index])
+    setSecretWord(words[index])
   }, [])
   
   return (
@@ -94,7 +95,7 @@ export default function Termo() {
         <br></br>
         {
           Array.from({length: 6}, (_, i) => (
-            <UserAttemptContainer userGuesses={userGuesses} currentWord={currentWord} containerNumber={i} key={i}/>
+            <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerNumber={i} key={i}/>
           ))
         }
       </div>
@@ -111,6 +112,6 @@ interface inputProps {
 
 interface UserAttemptContainerProps {
   userGuesses: string[],
-  currentWord: string, 
+  secretWord: string, 
   containerNumber: number
 }
