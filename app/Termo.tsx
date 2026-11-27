@@ -86,7 +86,7 @@ export default function Termo() {
     <>
       <h1 className="text-center text-4xl w-full">Guess The Secret Word</h1>
       <h2 className="text-center w-full text-xl">{`Chances left: ${6 - numberOfAttempts}`}</h2>
-      <div className="w-full ">
+      <div className="w-full">
         <br></br>
         <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={numberOfAttempts} setAttempt={setNumberOfAttempts}  />
         <br></br>
