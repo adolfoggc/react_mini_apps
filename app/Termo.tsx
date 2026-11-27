@@ -2,17 +2,7 @@ import { useEffect, useState } from 'react'
 
 //TERMO is a portuguese version of Wordle. So this is a game where you need to guess a word with 5 letters
 
-function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inputProps) {
-  const[input, setInput] = useState('')
-  function updateGuess() {
-    if(userGuesses[5] == undefined) {
-      setAttempt(attempt + 1)
-      setUserGuesses([...userGuesses, input])
-      setInput('')
-    }
-    if(input == )
-  }
-
+function InputContainer({ input, setInput, checkNewGuessHandler }: inputProps) {
   return (
     <div className="w-full flex flex-row justify-center text-xl">
       <input className='bg-gray-700 m-1 text-sky-100 rounded-md' 
@@ -24,7 +14,7 @@ function InputContainer({userGuesses, setUserGuesses, attempt, setAttempt}: inpu
            }
           }
       }/>
-      <button onClick={updateGuess} className="m-1 rounded-md bg-green-500 p-2">Guess!</button>
+      <button onClick={() => (checkNewGuessHandler(input))} className="m-1 rounded-md bg-green-500 p-2">Guess!</button>
     </div>
   )
 }
@@ -73,11 +63,12 @@ function UserAttemptContainer({userGuesses, secretWord, containerNumber}: UserAt
 
 export default function Termo() {
   const [secretWord, setSecretWord] = useState('XXXXX')
+  const [numberOfAttempts, setNumberOfAttempts] = useState(0)
+  const [input, setInput] = useState('')
+  const [userGuesses, setUserGuesses] = useState<string[]>([])
   const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'SWAMP', 'FOXES', 'VOICE',
     'QUEST', 'CHESS', 'FLASK', 'REACT', 'TAXES', 'VALID', 'JUICE'
   ]
-  const [numberOfAttempts, setNumberOfAttempts] = useState(0)
-  const [userGuesses, setUserGuesses] = useState<string[]>([])
 
   //just in first rendering
   useEffect(() => {
@@ -85,13 +76,32 @@ export default function Termo() {
     setSecretWord(words[index])
   }, [])
   
+  function increseAttemptsHandler() {
+    setNumberOfAttempts(numberOfAttempts + 1)
+  }
+
+  function updateGuessesHandler(newGuess: string) {
+    setUserGuesses([...userGuesses, newGuess])
+  }
+
+  function checkNewGuessHandler(newGuess: string) {
+    if(userGuesses[5] == undefined) {
+      updateGuessesHandler(newGuess)
+      increseAttemptsHandler()
+      setInput('')
+    }
+    if(input == secretWord){
+      console.log("OMG!!!")
+    }
+  }
+
   return (
     <>
       <h1 className="text-center text-4xl w-full">Guess The Secret Word</h1>
       <h2 className="text-center w-full text-xl">{`Chances left: ${6 - numberOfAttempts}`}</h2>
       <div className="w-full">
         <br></br>
-        <InputContainer userGuesses={userGuesses} setUserGuesses={setUserGuesses} attempt={numberOfAttempts} setAttempt={setNumberOfAttempts}  />
+        <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
         <br></br>
         {
           Array.from({length: 6}, (_, i) => (
@@ -104,10 +114,9 @@ export default function Termo() {
 }
 
 interface inputProps {
-  userGuesses: string[], 
-  setUserGuesses: React.Dispatch<React.SetStateAction<string[]>>,
-  attempt: number,
-  setAttempt: React.Dispatch<React.SetStateAction<number>>
+  input: string,
+  setInput: React.Dispatch<React.SetStateAction<string>>,
+  checkNewGuessHandler: (a: string) => void
 }
 
 interface UserAttemptContainerProps {
