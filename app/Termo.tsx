@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 
 function InputContainer({ input, setInput, checkNewGuessHandler }: inputProps) {
   return (
-    <div className="w-full flex flex-row justify-center text-xl">
-      <input className='bg-gray-700 m-1 text-sky-100 rounded-md' 
+    <div className="w-full flex flex-row justify-center text-xl m-4">
+      <input className='bg-gray-700 m-1 text-white rounded-md' 
         value={input} 
         onChange={
           (event) => {
@@ -14,7 +14,7 @@ function InputContainer({ input, setInput, checkNewGuessHandler }: inputProps) {
            }
           }
       }/>
-      <button onClick={() => (checkNewGuessHandler(input))} className="m-1 rounded-md bg-green-500 p-2">Guess!</button>
+      <button onClick={() => (checkNewGuessHandler(input))} className="m-1 rounded-md bg-green-500 p-2 text-white">Guess!</button>
     </div>
   )
 }
@@ -53,7 +53,7 @@ function UserAttemptContainer({userGuesses, secretWord, containerId}: UserAttemp
     <div className="flex flex-row justify-center text-3xl font-bold ">
       {
         charactheresStatus.map((status, i) => (
-          <div className={`${status} text-sky-100 h-13 w-13 text-center p-2 m-2`} key={i}>{containerWord[i]}</div>
+          <div className={`${status} text-sky-100 h-13 w-13 text-center p-2 m-2 rounded-md`} key={i}>{containerWord[i]}</div>
         ))
       }
     </div>
@@ -61,16 +61,21 @@ function UserAttemptContainer({userGuesses, secretWord, containerId}: UserAttemp
 }
 
 function RestartButton({restart, text}: RestartButtonProps) {
+  let textColor = "text-green-500"
+  if(text != 'New Game!') {
+    textColor = "text-red-500"
+  }
+
   return (
-    <button onClick={restart} className="">{text}</button>
+    <button onClick={restart} className={`p-2 bg-white ${textColor} mt-4 rounded-md`}>{text}</button>
   )
 }
 
 function VictoryScreen({numberOfGuesses, restart}: VictoryScreenProps) {
   return(
     <>
-      <p>
-        Congratulations!!!
+      <p className="text-xl font-semibold">
+        Congratulations!
       </p>
       <p>
         {`Number of guesses: ${numberOfGuesses}`}
@@ -83,7 +88,7 @@ function VictoryScreen({numberOfGuesses, restart}: VictoryScreenProps) {
 function GameOverScreen({secretWord, restart}: GameOverScreenProps) {
   return (
     <>
-      <p>Game Over!!!</p>
+      <p className="text-xl font-semibold">Game Over!!!</p>
       <p>{`The secret word was ${secretWord}!`}</p>
       <RestartButton text="Try Again!" restart={restart} />
     </>
@@ -95,9 +100,7 @@ function GameScreen({input, setInput, numberOfGuesses, userGuesses, secretWord, 
     <>
       <h1 className="text-center text-4xl">Guess The Secret Word</h1>
       <h2 className="text-center text-xl">{`Chances left: ${6 - numberOfGuesses}`}</h2>
-      <br></br>
       <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
-      <br></br>
       {
         Array.from({length: 6}, (_, i) => (
           <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
@@ -151,20 +154,34 @@ export default function Termo() {
     setGameStatus(GameStatuses.InGame)
   }
 
+  const defaultScreenStyle = "w-full text-center p-3"
+
   function selectScreen(gameStatus: number){
     if(gameStatus == GameStatuses.InGame){
-      return <GameScreen 
-        input={input} 
-        setInput={setInput}
-        numberOfGuesses={numberOfGuesses}
-        userGuesses={userGuesses}
-        secretWord={secretWord}
-        checkNewGuessHandler={checkNewGuessHandler}
-      />
+      return (
+        <div className={`${defaultScreenStyle} bg-white`}>
+          <GameScreen 
+          input={input} 
+          setInput={setInput}
+          numberOfGuesses={numberOfGuesses}
+          userGuesses={userGuesses}
+          secretWord={secretWord}
+          checkNewGuessHandler={checkNewGuessHandler}
+        />
+        </div>
+      ) 
     } else if (gameStatus == GameStatuses.Won){
-      return <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
+      return (
+        <div className={`${defaultScreenStyle} bg-green-500 text-white p-3 m-2`}>
+          <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
+        </div>
+      )
     } else {
-      return <GameOverScreen secretWord={secretWord} restart={restart}/>
+      return (
+        <div className={`${defaultScreenStyle} bg-red-500 text-white p-3 m-2`}>
+          <GameOverScreen secretWord={secretWord} restart={restart}/>
+        </div>
+      )
     }
   }
 
@@ -173,30 +190,11 @@ export default function Termo() {
     selectNewWord()
   }, [])
 
-
   return (
     <>
-      <div className="w-full text-center">
-        {
-          selectScreen(gameStatus)
-        }
-      </div>
-      <div className="w-full text-center">
-        <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
-      </div>
-      <div className="w-full text-center">
-        <GameOverScreen secretWord={secretWord} restart={restart}/>
-      </div>
-      <div>
-        <GameScreen 
-          input={input} 
-          setInput={setInput}
-          numberOfGuesses={numberOfGuesses}
-          userGuesses={userGuesses}
-          secretWord={secretWord}
-          checkNewGuessHandler={checkNewGuessHandler}
-        />
-      </div>
+      {
+        selectScreen(gameStatus)
+      }
     </>
   )
 }
