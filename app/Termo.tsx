@@ -204,7 +204,7 @@ export default function Termo() {
 interface inputProps {
   input: string,
   setInput: React.Dispatch<React.SetStateAction<string>>,
-  checkNewGuessHandler: (a: string) => void
+  checkNewGuessHandler: (newGuess: string) => void
 }
 
 interface UserAttemptContainerProps {
@@ -234,7 +234,7 @@ interface GameScreenProps {
   numberOfGuesses: number
   userGuesses: string[] | []
   secretWord: string
-  checkNewGuessHandler: (a: string) => void
+  checkNewGuessHandler: (newGuess: string) => void
 }
 
 enum GameStatuses {
