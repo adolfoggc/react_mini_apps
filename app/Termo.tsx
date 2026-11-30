@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { 
   inputProps, 
   UserAttemptContainerProps, 
@@ -10,9 +10,12 @@ import {
 //TERMO is a portuguese version of Wordle. So this is a game where you need to guess a word with 5 letters
 
 function InputContainer({ input, setInput, checkNewGuessHandler }: inputProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
   return (
     <div className="w-full flex flex-row justify-center text-xl m-4">
       <input className='bg-gray-700 m-1 text-white rounded-md' 
+        ref={inputRef}
         value={input} 
         onChange={
           (event) => {
@@ -21,7 +24,10 @@ function InputContainer({ input, setInput, checkNewGuessHandler }: inputProps) {
            }
           }
       }/>
-      <button onClick={() => (checkNewGuessHandler(input))} className="m-1 rounded-md bg-green-500 p-2 text-white">Guess!</button>
+      <button onClick={() => {
+        checkNewGuessHandler(input)
+        inputRef.current?.focus()
+      }} className="m-1 rounded-md bg-green-500 p-2 text-white">Guess!</button>
     </div>
   )
 }
