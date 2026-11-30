@@ -73,18 +73,18 @@ function UserAttemptContainer({userGuesses, secretWord, containerId}: UserAttemp
   )
 }
 
-function RestartButton({restart, text}: RestartButtonProps) {
+function RestartButton({restartHandler, text}: RestartButtonProps) {
   let textColor = "text-green-500"
   if(text != 'New Game!') {
     textColor = "text-red-500"
   }
 
   return (
-    <button onClick={restart} className={`p-2 bg-white ${textColor} mt-4 rounded-md`}>{text}</button>
+    <button onClick={restartHandler} className={`p-2 bg-white ${textColor} mt-4 rounded-md`}>{text}</button>
   )
 }
 
-function VictoryScreen({numberOfGuesses, restart}: VictoryScreenProps) {
+function VictoryScreen({numberOfGuesses, restartHandler}: VictoryScreenProps) {
   return(
     <>
       <p className="text-xl font-semibold">
@@ -93,17 +93,17 @@ function VictoryScreen({numberOfGuesses, restart}: VictoryScreenProps) {
       <p>
         {`Number of guesses: ${numberOfGuesses}`}
       </p>
-      <RestartButton text="New Game!" restart={restart} />
+      <RestartButton text="New Game!" restartHandler={restartHandler} />
     </>
   )
 }
 
-function GameOverScreen({secretWord, restart}: GameOverScreenProps) {
+function GameOverScreen({secretWord, restartHandler}: GameOverScreenProps) {
   return (
     <>
       <p className="text-xl font-semibold">Game Over!!!</p>
       <p>{`The secret word was ${secretWord}!`}</p>
-      <RestartButton text="Try Again!" restart={restart} />
+      <RestartButton text="Try Again!" restartHandler={restartHandler} />
     </>
   )
 }
@@ -160,7 +160,7 @@ export default function Termo() {
     setSecretWord(words[index])
   }
 
-  function restart() {
+  function restartHandler() {
     setNumberOfGuesses(0)
     setUserGuesses([])
     selectNewWord()
@@ -186,13 +186,13 @@ export default function Termo() {
     } else if (gameStatus == GameStatuses.Won){
       return (
         <div className={`${defaultScreenStyle} bg-green-500 text-white p-3 m-2`}>
-          <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
+          <VictoryScreen numberOfGuesses={numberOfGuesses} restartHandler={restartHandler}/>
         </div>
       )
     } else {
       return (
         <div className={`${defaultScreenStyle} bg-red-500 text-white p-3 m-2`}>
-          <GameOverScreen secretWord={secretWord} restart={restart}/>
+          <GameOverScreen secretWord={secretWord} restartHandler={restartHandler}/>
         </div>
       )
     }

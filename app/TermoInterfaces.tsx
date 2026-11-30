@@ -1,7 +1,7 @@
 export interface inputProps {
   input: string,
   setInput: React.Dispatch<React.SetStateAction<string>>,
-  checkNewGuessHandler: (newGuess: string) => void
+  checkNewGuessHandler: checkNewGuessHandlerType
 }
 
 export interface UserAttemptContainerProps {
@@ -12,16 +12,16 @@ export interface UserAttemptContainerProps {
 
 export interface VictoryScreenProps {
   numberOfGuesses: number
-  restart: () => void
+  restartHandler: restartHandlerType
 }
 
 export interface GameOverScreenProps {
   secretWord: string
-  restart: () => void
+  restartHandler: restartHandlerType
 }
 
 export interface RestartButtonProps {
-  restart: () => void
+  restartHandler: restartHandlerType
   text: string
 }
 
@@ -31,5 +31,9 @@ export interface GameScreenProps {
   numberOfGuesses: number
   userGuesses: string[] | []
   secretWord: string
-  checkNewGuessHandler: (newGuess: string) => void
+  checkNewGuessHandler: checkNewGuessHandlerType
 }
+
+type checkNewGuessHandlerType = (newGuess: string) => void
+
+type restartHandlerType = () => void
