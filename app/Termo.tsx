@@ -1,4 +1,11 @@
 import { useEffect, useState } from 'react'
+import { 
+  inputProps, 
+  UserAttemptContainerProps, 
+  RestartButtonProps, 
+  VictoryScreenProps,
+  GameOverScreenProps, 
+  GameScreenProps } from './TermoInterfaces'
 
 //TERMO is a portuguese version of Wordle. So this is a game where you need to guess a word with 5 letters
 
@@ -197,42 +204,6 @@ export default function Termo() {
       }
     </>
   )
-}
-
-interface inputProps {
-  input: string,
-  setInput: React.Dispatch<React.SetStateAction<string>>,
-  checkNewGuessHandler: (newGuess: string) => void
-}
-
-interface UserAttemptContainerProps {
-  userGuesses: string[],
-  secretWord: string, 
-  containerId: number
-}
-
-interface VictoryScreenProps {
-  numberOfGuesses: number
-  restart: () => void
-}
-
-interface GameOverScreenProps {
-  secretWord: string
-  restart: () => void
-}
-
-interface RestartButtonProps {
-  restart: () => void
-  text: string
-}
-
-interface GameScreenProps {
-  input: string
-  setInput: React.Dispatch<React.SetStateAction<string>>
-  numberOfGuesses: number
-  userGuesses: string[] | []
-  secretWord: string
-  checkNewGuessHandler: (newGuess: string) => void
 }
 
 enum GameStatuses {
