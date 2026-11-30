@@ -1,6 +1,6 @@
 "use client"
 
-import Termo from './Termo'
+import Termo from './wordle/components/Termo'
 
 
 
