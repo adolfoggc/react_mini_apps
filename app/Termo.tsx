@@ -60,23 +60,65 @@ function UserAttemptContainer({userGuesses, secretWord, containerId}: UserAttemp
   )
 }
 
+function RestartButton({restart, text}: RestartButtonProps) {
+  return (
+    <button onClick={restart} className="">{text}</button>
+  )
+}
+
+function VictoryScreen({numberOfGuesses, restart}: VictoryScreenProps) {
+  return(
+    <>
+      <p>
+        Congratulations!!!
+      </p>
+      <p>
+        {`Number of guesses: ${numberOfGuesses}`}
+      </p>
+      <RestartButton text="New Game!" restart={restart} />
+    </>
+  )
+}
+
+function GameOverScreen({secretWord, restart}: GameOverScreenProps) {
+  return (
+    <>
+      <p>Game Over!!!</p>
+      <p>{`The secret word was ${secretWord}!`}</p>
+      <RestartButton text="Try Again!" restart={restart} />
+    </>
+  )
+}
+
+function GameScreen({input, setInput, numberOfGuesses, userGuesses, secretWord, checkNewGuessHandler}: GameScreenProps) {
+  return (
+    <>
+      <h1 className="text-center text-4xl">Guess The Secret Word</h1>
+      <h2 className="text-center text-xl">{`Chances left: ${6 - numberOfGuesses}`}</h2>
+      <br></br>
+      <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
+      <br></br>
+      {
+        Array.from({length: 6}, (_, i) => (
+          <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
+        ))
+      }
+    </>
+  )
+}
+
 export default function Termo() {
   const [secretWord, setSecretWord] = useState('XXXXX')
-  const [numberOfAttempts, setNumberOfAttempts] = useState(0)
+  const [numberOfGuesses, setNumberOfGuesses] = useState(0)
   const [input, setInput] = useState('')
   const [userGuesses, setUserGuesses] = useState<string[]>([])
+  const [gameStatus, setGameStatus] = useState<GameStatuses>(GameStatuses.InGame)
   const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'SWAMP', 'FOXES', 'VOICE',
     'QUEST', 'CHESS', 'FLASK', 'REACT', 'TAXES', 'VALID', 'JUICE'
   ]
 
-  //just in first rendering
-  useEffect(() => {
-    const index = Math.floor(Math.random() * words.length)
-    setSecretWord(words[index])
-  }, [])
-  
-  function increseAttemptsHandler() {
-    setNumberOfAttempts(numberOfAttempts + 1)
+  function increseGuessesCountHandler() {
+    setNumberOfGuesses(numberOfGuesses + 1)
   }
 
   function updateGuessesHandler(newGuess: string) {
@@ -86,27 +128,74 @@ export default function Termo() {
   function checkNewGuessHandler(newGuess: string) {
     if(userGuesses[5] == undefined) {
       updateGuessesHandler(newGuess)
-      increseAttemptsHandler()
+      increseGuessesCountHandler()
       setInput('')
     }
+
     if(input == secretWord){
-      console.log("OMG!!!")
+      setGameStatus(GameStatuses.Won)
+    } else if (numberOfGuesses == 5) {
+      setGameStatus(GameStatuses.Lost)
     }
   }
 
+  function selectNewWord() {
+    const index = Math.floor(Math.random() * words.length)
+    setSecretWord(words[index])
+  }
+
+  function restart() {
+    setNumberOfGuesses(0)
+    setUserGuesses([])
+    selectNewWord()
+    setGameStatus(GameStatuses.InGame)
+  }
+
+  function selectScreen(gameStatus: number){
+    if(gameStatus == GameStatuses.InGame){
+      return <GameScreen 
+        input={input} 
+        setInput={setInput}
+        numberOfGuesses={numberOfGuesses}
+        userGuesses={userGuesses}
+        secretWord={secretWord}
+        checkNewGuessHandler={checkNewGuessHandler}
+      />
+    } else if (gameStatus == GameStatuses.Won){
+      return <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
+    } else {
+      return <GameOverScreen secretWord={secretWord} restart={restart}/>
+    }
+  }
+
+  //just in first rendering
+  useEffect(() => {
+    selectNewWord()
+  }, [])
+
+
   return (
     <>
-      <h1 className="text-center text-4xl w-full">Guess The Secret Word</h1>
-      <h2 className="text-center w-full text-xl">{`Chances left: ${6 - numberOfAttempts}`}</h2>
-      <div className="w-full">
-        <br></br>
-        <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
-        <br></br>
+      <div className="w-full text-center">
         {
-          Array.from({length: 6}, (_, i) => (
-            <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
-          ))
+          selectScreen(gameStatus)
         }
+      </div>
+      <div className="w-full text-center">
+        <VictoryScreen numberOfGuesses={numberOfGuesses} restart={restart}/>
+      </div>
+      <div className="w-full text-center">
+        <GameOverScreen secretWord={secretWord} restart={restart}/>
+      </div>
+      <div>
+        <GameScreen 
+          input={input} 
+          setInput={setInput}
+          numberOfGuesses={numberOfGuesses}
+          userGuesses={userGuesses}
+          secretWord={secretWord}
+          checkNewGuessHandler={checkNewGuessHandler}
+        />
       </div>
     </>
   )
@@ -122,4 +211,34 @@ interface UserAttemptContainerProps {
   userGuesses: string[],
   secretWord: string, 
   containerId: number
+}
+
+interface VictoryScreenProps {
+  numberOfGuesses: number
+  restart: () => void
+}
+
+interface GameOverScreenProps {
+  secretWord: string
+  restart: () => void
+}
+
+interface RestartButtonProps {
+  restart: () => void
+  text: string
+}
+
+interface GameScreenProps {
+  input: string
+  setInput: React.Dispatch<React.SetStateAction<string>>
+  numberOfGuesses: number
+  userGuesses: string[] | []
+  secretWord: string
+  checkNewGuessHandler: (a: string) => void
+}
+
+enum GameStatuses {
+  'InGame' = 0, 
+  'Won' = 1, 
+  'Lost' = -1
 }
