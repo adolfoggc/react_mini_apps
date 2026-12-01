@@ -1,9 +1,7 @@
+import { getSecretWord } from "@/services/wordle-services"
+
 export async function GET() {
-  const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'SWAMP', 'FOXES', 'VOICE',
-    'QUEST', 'CHESS', 'FLASK', 'REACT', 'TAXES', 'VALID', 'JUICE'
-  ]
-  const index = Math.floor(Math.random() * words.length)
-  const secretWord = [ {secretWord: words[index]} ]
+  const secretWord = await getSecretWord()
 
   return Response.json(secretWord)
 }
