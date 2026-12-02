@@ -6,6 +6,5 @@ const words = ['SENSE', 'GENES', 'LOYAL', 'GRAND', 'SPOON', 'FORCE', 'FISTS', 'S
 
 export async function getSecretWord(): Promise<SecretWordType> {
   const index = Math.floor(Math.random() * words.length)
-  const secretWord = { word: words[index] }
-  return secretWord
+  return { word: words[index] }
 }
