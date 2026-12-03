@@ -11,13 +11,27 @@ export default function GameContainer({secretWord}: GameContainerProps) {
   const [input, setInput] = useState('')
   const [userGuesses, setUserGuesses] = useState<string[]>([])
   const [gameStatus, setGameStatus] = useState<GameStatuses>(GameStatuses.InGame)
+  const [usedChars, setUsedChars] = useState<string[]>([])
   const router = useRouter()
 
   function increseGuessesCountHandler() {
     setNumberOfGuesses(numberOfGuesses + 1)
   }
 
+  function newCharsArray(newWord: string){
+    let newChars = new Set()
+    for(let i = 0; i < newWord.length; i++){
+      if(!usedChars.includes(newWord[i])){
+        newChars.add(newWord[i])
+      }
+    }
+
+    return Array.from(newChars)
+  }
+
   function updateGuessesHandler(newGuess: string) {
+    const newChars = newCharsArray(newGuess)
+    setUsedChars([...usedChars, newChars].flat())
     setUserGuesses([...userGuesses, newGuess])
   }
 
@@ -56,6 +70,7 @@ export default function GameContainer({secretWord}: GameContainerProps) {
           userGuesses={userGuesses}
           secretWord={secretWord}
           checkNewGuessHandler={checkNewGuessHandler}
+          usedChars={usedChars}
         />
         </div>
       ) 

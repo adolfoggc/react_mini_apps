@@ -1,18 +1,32 @@
 import InputContainer from "./InputContainer"
 import UserAttemptContainer from "./UserAttemptContainer"
-import { GameScreenProps } from "../interfaces"
+import { GameScreenProps } from "@/types/wordle"
 
-export default function GameScreen({input, setInput, numberOfGuesses, userGuesses, secretWord, checkNewGuessHandler}: GameScreenProps) {
-  return (
-    <>
-      <h1 className="text-center text-4xl">Guess The Secret Word</h1>
-      <h2 className="text-center text-xl">{`Chances left: ${6 - numberOfGuesses}`}</h2>
-      <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
-      {
-        Array.from({length: 6}, (_, i) => (
-          <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
-        ))
-      }
-    </>
+export default function GameScreen({input, 
+  setInput, 
+  numberOfGuesses, 
+  userGuesses, 
+  secretWord, 
+  checkNewGuessHandler, 
+  usedChars}: GameScreenProps) 
+  {
+    return (
+      <>
+        <h1 className="text-center text-4xl">Guess The Secret Word</h1>
+        <h2 className="text-center text-xl">{`Chances left: ${6 - numberOfGuesses}`}</h2>
+        <InputContainer input={input} setInput={setInput} checkNewGuessHandler={checkNewGuessHandler}/>
+        {
+          Array.from({length: 6}, (_, i) => (
+            <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
+          ))
+        }
+        <ul>
+          {
+            usedChars.map (char => 
+              <li key={char}> {char} </li>
+            )
+          }
+        </ul>
+      </>
   )
 }
