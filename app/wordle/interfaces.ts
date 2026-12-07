@@ -34,6 +34,11 @@ export interface GameScreenProps {
   checkNewGuessHandler: checkNewGuessHandlerType
 }
 
+export interface CharContainerProps {
+  char: string
+  status: string
+}
+
 type checkNewGuessHandlerType = (newGuess: string) => void
 
 type restartHandlerType = () => void
