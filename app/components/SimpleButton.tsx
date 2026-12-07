@@ -1,6 +1,8 @@
-export default function SimpleButton({text, onClickHandler}: SimpleButtonProps) {
+import { Ref } from "react"
+
+export default function SimpleButton({text, onClickHandler, ref}: SimpleButtonProps) {
   return (
-    <button onClick={onClickHandler} className="bg-green-500 text-white font-strong">
+    <button onClick={onClickHandler} className="m-1 rounded-md bg-green-500 p-2 text-white" ref={ref}>
       {text}
     </button>
   )
@@ -8,5 +10,6 @@ export default function SimpleButton({text, onClickHandler}: SimpleButtonProps) 
 
 interface SimpleButtonProps {
   text: string
+  ref?: Ref<HTMLButtonElement> | undefined
   onClickHandler?: () => void
 }
