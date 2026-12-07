@@ -1,4 +1,4 @@
-This project is a sandbox where I develop simple games in React. I aim to understand a bit more about React and Typescript. This project uses nextjs
+This project is a sandbox where I develop micro apps in React. I aim to understand a bit more about React and Typescript. This project uses nextjs
 
 ## Getting Started
 
