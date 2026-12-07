@@ -62,7 +62,7 @@ export default function GameContainer({secretWord}: GameContainerProps) {
   function selectScreen(gameStatus: number){
     if(gameStatus == GameStatuses.InGame){
       return (
-        <div className={`${defaultScreenStyle} bg-white`}>
+        <div className={`${defaultScreenStyle} bg-indigo-950`}>
           <GameScreen 
           input={input} 
           setInput={setInput}

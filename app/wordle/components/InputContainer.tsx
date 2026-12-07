@@ -14,7 +14,7 @@ export default function InputContainer({ input, setInput, checkNewGuessHandler }
 
   return (
     <div className="w-full flex flex-row justify-center text-xl m-4">
-      <input className='bg-gray-700 m-1 text-white rounded-md' 
+      <input className='bg-gray-900 m-1 text-white rounded-md px-4' 
         ref={inputRef}
         value={input} 
         onChange={

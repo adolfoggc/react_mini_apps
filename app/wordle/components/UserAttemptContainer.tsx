@@ -5,7 +5,7 @@ export default function UserAttemptContainer({userGuesses, secretWord, container
   let containerWord = '     '
   const rightPosition = 'bg-green-500'
   const wrongPosition = 'bg-amber-500'
-  const wrongChar = 'bg-gray-700'
+  const wrongChar = 'bg-gray-900'
   let charactheresStatus = []
   let index = 0
 
