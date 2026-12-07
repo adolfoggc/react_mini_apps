@@ -6,8 +6,10 @@ export default function InputContainer({ input, setInput, checkNewGuessHandler }
   const inputRef = useRef<HTMLInputElement>(null)
 
   function onClickHandler() {
-    checkNewGuessHandler(input)
-    inputRef.current?.focus()
+    if(input.length == 5) {
+      checkNewGuessHandler(input)
+      inputRef.current?.focus()
+    }
   }
 
   return (
