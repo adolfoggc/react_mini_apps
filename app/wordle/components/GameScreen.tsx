@@ -1,3 +1,4 @@
+import CharContainer from "./CharContainer"
 import InputContainer from "./InputContainer"
 import UserAttemptContainer from "./UserAttemptContainer"
 import { GameScreenProps } from "@/types/wordle"
@@ -20,13 +21,13 @@ export default function GameScreen({input,
             <UserAttemptContainer userGuesses={userGuesses} secretWord={secretWord} containerId={i} key={i}/>
           ))
         }
-        <ul>
+        <div className="justify-center text-3xl font-bold flex mt-5">
           {
             usedChars.map (char => 
-              <li key={char}> {char} </li>
+              <CharContainer key={char} char={char} status="bg-gray-900" />
             )
           }
-        </ul>
+        </div>
       </>
   )
 }
