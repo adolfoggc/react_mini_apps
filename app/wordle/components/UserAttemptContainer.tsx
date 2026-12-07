@@ -32,7 +32,7 @@ export default function UserAttemptContainer({userGuesses, secretWord, container
   }
 
   return (
-    <div className="flex flex-row justify-center text-3xl font-bold ">
+    <div className="flex flex-row justify-center text-3xl font-bold">
       {
         charactheresStatus.map((status, i) => (
           <CharContainer status={status} key={i} char={containerWord[i]} />
