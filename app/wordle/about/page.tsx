@@ -1,4 +1,4 @@
-import AboutDevelopment from "@/app/components/AboutDevelopment"
+import About from "@/app/components/About"
 
 export default function Home(){
   const topics = [
@@ -10,6 +10,6 @@ export default function Home(){
   const link_href="/wordle", link_text="Wordle"
 
   return(
-    <AboutDevelopment topics={topics} link_href={link_href} link_text={link_text}/>
+    <About app_name={'Wordle'} topics={topics} link_href={link_href} link_text={link_text}/>
   )
 }
