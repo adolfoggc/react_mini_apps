@@ -1,11 +1,11 @@
 import Link from 'next/link'
 
-export default function Navbar() {
+export default function Navbar({about_href, todo_href}: NavbarProps) {
   return (
     <nav className="text-center text-white">
       <ul className='flex'>
-        <NavItem text="About" href="/about"/>
-        <NavItem text="To Do" href="/todo"/>
+        <NavItem text="About" href={about_href}/>
+        <NavItem text="To Do" href={todo_href}/>
       </ul>
     </nav>
   )
@@ -24,4 +24,9 @@ function NavItem({text, href}: NavItemProps){
 interface NavItemProps {
   text: string
   href: string
+}
+
+interface NavbarProps {
+  about_href: string 
+  todo_href: string
 }
