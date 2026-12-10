@@ -2,7 +2,7 @@ import LinkBackTo from "./LinkButton"
 
 export default function InformativePage({topics, link_text, link_href, title, subtitle}: InformativePageProps) {
   return (
-    <div className="text-center p-4">
+    <div className="text-center p-4 bg-indigo-950 text-white min-h-screen content-center">
       <h1 className="text-4xl m-4">{title}</h1>
       <p className="text-xl m-4">{subtitle}</p>
       <div className="flex flex-row">
