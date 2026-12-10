@@ -1,6 +1,6 @@
 import LinkBackTo from "./LinkButton"
 
-export default function InformativePage({topics, link_text, link_href, title, subtitle}: InformativePageProps) {
+export default function InformativePage({topics, app_name, link_href, title, subtitle}: InformativePageProps) {
   return (
     <div className="text-center p-4 bg-indigo-950 text-white min-h-screen content-center">
       <h1 className="text-4xl m-4">{title}</h1>
@@ -20,14 +20,14 @@ export default function InformativePage({topics, link_text, link_href, title, su
         </div>
         <div className="basis-1/3"></div>
       </div>
-      <LinkBackTo link_href={link_href} link_text={link_text} />
+      <LinkBackTo link_href={link_href} link_text={app_name} />
     </div>
   )
 }
 
 export interface InformativePageProps {
   topics: Topic[]
-  link_text: string
+  app_name: string
   link_href: string
   title: string
   subtitle: string
