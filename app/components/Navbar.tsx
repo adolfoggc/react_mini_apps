@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function Navbar({about_href, todo_href}: NavbarProps) {
   return (
     <nav className="text-center text-white">
-      <ul className='flex'>
+      <ul className='flex flex-row justify-center'>
         <NavItem text="About" href={about_href}/>
         <NavItem text="To Do" href={todo_href}/>
       </ul>
