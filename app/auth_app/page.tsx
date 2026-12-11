@@ -1,5 +1,3 @@
-"use client"
-
 import MicroAppContainer from "../components/MicroAppContainer";
 
 export default function Home(){
