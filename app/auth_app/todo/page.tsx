@@ -2,7 +2,7 @@ import Todo from "@/app/components/Todo"
 
 export default function Home(){
   const topics = [
-    {id: 1, text: "No itens yet"}
+    {id: 1, text: "Implement backend"}
   ]
 
   return(
