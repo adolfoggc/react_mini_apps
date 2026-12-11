@@ -4,7 +4,7 @@ import Navbar from "./Navbar"
 import { usePathname } from "next/navigation"
 import { ReactNode } from 'react'
 
-export default function MicroAppContainer({app_name}: MicroAppContainerProps) {
+export default function MicroAppContainer({app_name, children}: MicroAppContainerProps) {
   const pathname = usePathname()
 
   return (
